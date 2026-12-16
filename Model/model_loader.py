@@ -1,4 +1,11 @@
+from pathlib import Path
 import joblib
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+MODEL_PATH = PROJECT_ROOT / "best_model.pkl"
+
+
 def load_model():
-    return joblib.load("best_model.pkl")
+    if not MODEL_PATH.exists():
+        raise FileNotFoundError(f"Model file not found at {MODEL_PATH}")
+    return joblib.load(MODEL_PATH)
